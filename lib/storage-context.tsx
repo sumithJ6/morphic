@@ -6,10 +6,21 @@ import { generateId } from 'ai'
 export type Product = {
   id: string
   name: string
-  description: string
-  indication: string
-  targetMarket: string
-  keyBenefits: string
+  strength: string
+  dosageForm: 'Tablets' | 'Capsules' | 'Liquid' | 'Vials' | 'IV Bags' | 'Ampules'
+  historicalLaunchDate: string
+  latestLaunchDate: string
+  quantityProduced: number
+  numberOfBatches: number
+  srNo: string
+  validationStatus: 'Pass' | 'Fail' | 'Pending'
+  batchSizeUnits: 'Eachs' | 'Liters'
+  batchSizeValue: number
+  // Keep original fields for backward compatibility/other modules if needed
+  description?: string
+  indication?: string
+  targetMarket?: string
+  keyBenefits?: string
 }
 
 export type Email = {
@@ -37,9 +48,9 @@ type StorageContextType = {
 
 const StorageContext = createContext<StorageContextType | undefined>(undefined)
 
-const STORAGE_KEY_PRODUCTS = 'pharma_products'
-const STORAGE_KEY_EMAILS = 'pharma_emails'
-const STORAGE_KEY_API_KEY = 'pharma_api_key'
+const STORAGE_KEY_PRODUCTS = 'emergent_products_v2'
+const STORAGE_KEY_EMAILS = 'emergent_emails_v2'
+const STORAGE_KEY_API_KEY = 'emergent_api_key_v2'
 
 export function StorageProvider({ children }: { children: React.ReactNode }) {
   const [products, setProducts] = useState<Product[]>([])

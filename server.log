@@ -1,0 +1,39 @@
+$ next dev --turbo
+ ⚠ Port 3000 is in use, using available port 3001 instead.
+   ▲ Next.js 15.3.1 (Turbopack)
+   - Local:        http://localhost:3001
+   - Network:      http://192.168.0.2:3001
+
+ ✓ Starting...
+ ○ Compiling middleware ...
+ ✓ Compiled middleware in 3.6s
+ ✓ Ready in 10.5s
+ ○ Compiling / ...
+ ✓ Compiled / in 15.2s
+ GET / 200 in 18293ms
+ ○ Compiling /us ...
+ ✓ Compiled /us in 13.8s
+ ⨯ ./app/(app)/us/page.tsx:26:1
+Module not found: Can't resolve 'xlsx'
+[0m [90m 24 |[39m } [36mfrom[39m [32m'@/components/ui/dialog'[39m[0m
+[0m [90m 25 |[39m [36mimport[39m { toast } [36mfrom[39m [32m'sonner'[39m[0m
+[0m[31m[1m>[22m[39m[90m 26 |[39m [36mimport[39m [33m*[39m [36mas[39m [33mXLSX[39m [36mfrom[39m [32m'xlsx'[39m[0m
+[0m [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[0m
+[0m [90m 27 |[39m[0m
+[0m [90m 28 |[39m [36mconst[39m [33mDOSAGE_FORMS[39m [33m=[39m [[32m'Tablets'[39m[33m,[39m [32m'Capsules'[39m[33m,[39m [32m'Liquid'[39m[33m,[39m [32m'Vials'[39m[33m,[39m [32m'IV Bags'[39m[33m,[39m [32m'Ampules'[39m][0m
+[0m [90m 29 |[39m[0m
+
+
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 5.9s
+ GET /us 500 in 20140ms
+ ✓ Compiled in 3.1s
+ GET / 200 in 566ms
+ ✓ Compiled /us in 349ms
+ GET /us 200 in 2516ms
+ GET / 200 in 607ms
+ GET /us 200 in 735ms

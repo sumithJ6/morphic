@@ -1,20 +1,16 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter as FontSans } from 'next/font/google'
 import { cn } from '@/lib/utils'
-import { SidebarProvider } from '@/components/ui/sidebar'
-import { Toaster } from '@/components/ui/sonner'
-import { AppSidebar } from '@/components/app-sidebar'
 import { ThemeProvider } from '@/components/theme-provider'
-import { StorageProvider } from '@/lib/storage-context'
-import './globals.css'
+import '@/app/globals.css'
 
 const fontSans = FontSans({
   subsets: ['latin'],
   variable: '--font-sans'
 })
 
-const title = 'Pharma Marketing Dashboard'
-const description = 'A marketing tool for pharmaceutical professionals in emerging markets.'
+const title = 'Emergent - AI-Powered Pharmaceutical Intelligence Platform'
+const description = 'Global Market Insights, AI Competitor Analysis, and Launch Intelligence for Pharma.'
 
 export const metadata: Metadata = {
   title,
@@ -47,17 +43,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <StorageProvider>
-            <SidebarProvider defaultOpen>
-              <div className="flex min-h-screen w-full">
-                <AppSidebar />
-                <main className="flex-1 overflow-y-auto bg-background p-8">
-                  {children}
-                </main>
-              </div>
-            </SidebarProvider>
-          </StorageProvider>
-          <Toaster />
+          {children}
         </ThemeProvider>
       </body>
     </html>
