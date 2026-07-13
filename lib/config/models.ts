@@ -23,7 +23,6 @@ export async function getModels(): Promise<Model[]> {
 
     // Construct the models.json URL
     const modelUrl = new URL('/config/models.json', baseUrlObj)
-    console.log('Attempting to fetch models from:', modelUrl.toString())
 
     let staticModels: Model[] = []
 
@@ -52,7 +51,6 @@ export async function getModels(): Promise<Model[]> {
 
       const config = JSON.parse(text)
       if (Array.isArray(config.models) && config.models.every(validateModel)) {
-        console.log('Successfully loaded models from URL')
         staticModels = config.models
       }
     } catch (error: any) {
@@ -66,7 +64,6 @@ export async function getModels(): Promise<Model[]> {
         Array.isArray(defaultModels.models) &&
         defaultModels.models.every(validateModel)
       ) {
-        console.log('Successfully loaded default models')
         staticModels = defaultModels.models
       }
     }
@@ -77,9 +74,6 @@ export async function getModels(): Promise<Model[]> {
     // Combine static and Ollama models
     const allModels = [...staticModels, ...ollamaModels]
 
-    console.log(
-      `Loaded ${staticModels.length} static models and ${ollamaModels.length} Ollama models`
-    )
     return allModels
   } catch (error) {
     console.warn('Failed to load models:', error)
@@ -97,15 +91,10 @@ async function fetchOllamaModels(baseUrl: URL): Promise<Model[]> {
   try {
     const ollamaUrl = process.env.OLLAMA_BASE_URL
     if (!ollamaUrl) {
-      console.log('OLLAMA_BASE_URL not configured, skipping Ollama models')
       return []
     }
 
     const ollamaApiUrl = new URL('/api/ollama/models', baseUrl)
-    console.log(
-      'Attempting to fetch Ollama models from:',
-      ollamaApiUrl.toString()
-    )
 
     const response = await fetch(ollamaApiUrl, {
       cache: 'no-store',
@@ -123,7 +112,6 @@ async function fetchOllamaModels(baseUrl: URL): Promise<Model[]> {
 
     const data = await response.json()
     if (Array.isArray(data.models)) {
-      console.log(`Successfully loaded ${data.models.length} Ollama models`)
       return data.models
     }
 
